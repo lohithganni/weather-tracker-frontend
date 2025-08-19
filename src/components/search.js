@@ -6,7 +6,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 const Search = () => {
   const [location, setLocation] = useState("");
   const [inputValue, setInputValue] = useState("");
-  const { user } = useLocation().state || {};
+  const [isLogin, setIsLogin] = useState(false);
 
   const checkJWTCookie = () => {
     const cookies = document.cookie.split(";");
@@ -14,25 +14,32 @@ const Search = () => {
   };
 
   const fetchUserData = async () => {
-    // Check if user is logged in and JWT cookie exists
-    if (!user) {
-      if (checkJWTCookie()) {
-        const userData = await fetch(
-          "https://nimbustracker.onrender.com/api/user",
-          {
-            method: "GET",
-            credentials: "include", // Include cookies in the request
-          }
-        );
-        if (userData.ok) {
-          const data = await userData.json();
-          user = data.username;
-          console.log("User data fetched successfully:");
-        } else {
-          console.error("Failed to fetch user data");
+    if(checkJWTCookie()){
+      console.log("jwt is present")
+    }
+    try {
+      // Always check authentication status, regardless of current isLogin state
+      const userData = await fetch(
+        "https://nimbustracker.onrender.com/api/user",
+        {
+          method: "GET",
+          credentials: "include", // Include cookies in the request
         }
+      );
+
+      if (userData.ok) {
+        const data = await userData.json();
+        setIsLogin(true);
+        console.log("User data fetched successfully:", data);
+        return data; // Return user data if needed
+      } else {
+        // User not authenticated
+        setIsLogin(false);
+        console.log("User not authenticated");
       }
-      console.error("User not logged in");
+    } catch (error) {
+      console.error("Error fetching user data:", error);
+      setIsLogin(false);
     }
   };
   const fetchLocationFromIp = async () => {
@@ -81,7 +88,7 @@ const Search = () => {
           </div>
         </form>
       </div>
-      {location && <Weather location={location} />}
+      {location && <Weather location={location} isLogin={isLogin} />}
     </div>
   );
 };

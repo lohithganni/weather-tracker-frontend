@@ -8,7 +8,6 @@ import Navbar from "../components/navbar";
 const LoginScreen = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-
   const navigate = useNavigate();
 
   const submitHandler = async (e) => {
@@ -20,6 +19,7 @@ const LoginScreen = () => {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify({ username, password }),
       });
       

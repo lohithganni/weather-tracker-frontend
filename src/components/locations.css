@@ -1,0 +1,198 @@
+.locations-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.locations-heading {
+  color: #333;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.locations-grid {
+  margin: 0;
+}
+
+.location-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  height: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.location-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #007bff;
+}
+
+.location-card .card-body {
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.location-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.location-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.location-subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.no-locations {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
+
+.not-authenticated {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.auth-message {
+  text-align: center;
+  color: #666;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+/* Modal Styles */
+.modal-location-icon {
+  margin-right: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.weather-details {
+  padding: 1rem;
+}
+
+.current-weather {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.temperature {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.weather-condition {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.feels-like {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.weather-stats {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-item:last-child {
+  margin-bottom: 0;
+}
+
+.stat-icon {
+  font-size: 1.2rem;
+  width: 25px;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: #666;
+  min-width: 80px;
+}
+
+.stat-value {
+  font-weight: 600;
+  color: #333;
+}
+
+.location-info {
+  background: #e9f4ff;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.location-info h6 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.location-info p {
+  margin-bottom: 0.25rem;
+  color: #666;
+}
+
+.loading-weather {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .locations-container {
+    padding: 1rem;
+  }
+  
+  .weather-main {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .temperature {
+    font-size: 2.5rem;
+  }
+  
+  .weather-stats {
+    margin-top: 1rem;
+  }
+}

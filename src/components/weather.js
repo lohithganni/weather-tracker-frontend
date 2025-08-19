@@ -1,28 +1,18 @@
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-import dotenv from "dotenv";
 import TenDayForecast from "./tendayforecast";
 
-dotenv.config();
 
 const api = {
-  key: process.env.KEY,
-  base: process.env.BASE_URL,
+  key: "6fe192e0b03245b6afa142159240407",
+  base: "https://api.weatherapi.com/v1",
 };
 
-const Weather = ({ location }) => {
+const Weather = ({ location, isLogin }) => {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [degree, setDegree] = useState('c');
-  const userkey = 'username';
-  const [username, setUsername] = useState(null);
 
-  useEffect(() => {
-    const user = localStorage.getItem(userkey);
-    if (user) {
-      setUsername(user);
-    }
-  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -58,18 +48,21 @@ const Weather = ({ location }) => {
     if (!location) {
       return;
     }
+    console.log('all cookies', document.cookie);
     try {
       console.log('Attempting to add location');
-      const response = await fetch('https://weather-tracker-8gkb.onrender.com/api/v1/weather/user', {
+      const response = await fetch('https://nimbustracker.onrender.com/api/locations', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ username: username, location: location })
+        credentials: 'include', // Include cookies in the request
+        body: JSON.stringify({location: location })
       });
 
       if (response.ok) {
-        alert("Location added successfully");
+        const data = await response.json();
+        alert(data.message || 'Location added successfully');
       } else {
         const errorData = await response.json();
         console.error('Attempt failed:', errorData.error);
@@ -91,7 +84,7 @@ const Weather = ({ location }) => {
                 {weather.location.name}, {weather.location.country}
               </h4>
               {
-                username ? (
+                isLogin ? (
                   <button onClick={addLocation} className="button-2">Add Location</button>
                 ) : (
                   <p>Login to add location</p>

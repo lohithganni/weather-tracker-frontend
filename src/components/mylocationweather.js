@@ -59,12 +59,13 @@ const MyLocationWeather = ({ location }) => {
   const handleDelete = async () => {
     try {
       console.log('Attempting to delete location');
-      const response = await fetch('https://weather-tracker-8gkb.onrender.com/api/v1/weather/user', {
+      const response = await fetch('https://nimbustracker.onrender.com/api/locations', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ username: username, location: location })
+        credentials: 'include', // Include cookies in the request)
+        body: JSON.stringify({ location: location })
       });
 
       if (response.ok) {

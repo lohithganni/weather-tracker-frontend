@@ -1,36 +1,37 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import Home from './pages/home';
-import MyLocations from './pages/mylocations';
-import ContactUs from './pages/contactus';
-import Login from './pages/login';
-import Register from './pages/register';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import Home from "./pages/Home";
+import MyLocations from "./pages/MyLocations";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Error404 from "./pages/Error404";
+
+import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-        <Routes>
-          <Route index element={<Home />} />
-          <Route path="/mylocations" element={<MyLocations />} />  
-          <Route path="/Login" element={<Login/>} />
-          <Route path="/Register" element={<Register />} />
-          <Route path="*" element={<ContactUs />} />
-        </Routes>
-        
-        {/* Add this for toast to work */}
-        <ToastContainer 
-          position="top-right"
-          autoClose={3000}
-          hideProgressBar={false}
-          newestOnTop
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-        />
+      <Routes>
+        <Route index element={<Home />} />
+        <Route path="/mylocations" element={<MyLocations />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/error404" element={<Error404 />} />        
+        <Route path="*" element={<Navigate to="/error404" replace />} />
+      </Routes>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </BrowserRouter>
   );
 }
